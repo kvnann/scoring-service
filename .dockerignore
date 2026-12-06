@@ -1,0 +1,11 @@
+target/
+.idea/
+.git/
+.gitignore
+*.iml
+**/*.log
+.DS_Store
+README.md
+HELP.md
+db/
+.env

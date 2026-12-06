@@ -1,0 +1,66 @@
+spring:
+  application:
+    name: scoring-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5438/scoringdb}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    prometheus:
+      enabled: true
+  metrics:
+    tags:
+      application: scoring-service
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+scoring-service:
+  conditions:
+    - type: SalaryThreshold
+      enabled: true
+      required: true
+      priority: 1
+      parameters:
+        MinimumSalary: "5000"
+        SalaryMultiplier: "1.2"
+    - type: LoanCountLimit
+      enabled: true
+      required: true
+      priority: 2
+      parameters:
+        MaxLoanCount: "5"
+    - type: AccountBalance
+      enabled: true
+      required: false
+      priority: 3
+      parameters:
+        MinimumBalance: "2000"
+        BalanceMultiplier: "2.0"
+    - type: DefaultHistory
+      enabled: false
+      required: true
+      priority: 4
+      parameters:
+        FailIfHasDefault: "true"
+
+logging:
+  level:
+    root: INFO
